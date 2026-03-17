@@ -1,0 +1,1 @@
+Hra pro chytré hlavičky
