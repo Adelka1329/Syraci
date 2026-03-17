@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<title>Sýrák hra</title>
+
+<style>
+  body {
+    text-align: center;
+  font-family: Arial;
+  background-image: url("syr-pozadi.png");
+  background-size: cover;
+  }
+
+  #hra {
+  position: relative;
+  width: 1000px;
+  height: 600px;
+  margin: auto;
+}
+
+.dira {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+
+  /* barva díry */
+  background: radial-gradient(circle at 30% 30%, #5a3e1b, #2b1a0d);
+
+  /* stín = hloubka */
+  box-shadow: inset 10px 10px 20px rgba(0,0,0,0.6);
+
+  overflow: hidden;
+border: 3px solid rgba(255, 255, 200, 0.6);
+  }
+
+  .syrak {
+  width: 80px;
+  height: 80px;
+  background-image: url("syrak.png");
+  background-size: cover;
+  background-position: center;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: none;
+  cursor: pointer;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>Chyť Sýráka 🧀</h1>
+<p>Body: <span id="score">0</span></p>
+
+<div id="hra">
+  <div class="dira" style="top: 60px; left: 280px;"><div class="syrak" onclick="klik()"></div></div>
+  
+  <div class="dira" style="top: 200px; left: 800px;"><div class="syrak" onclick="klik()"></div></div>
+  
+  <div class="dira" style="top: 240px; left: 280px;"><div class="syrak" onclick="klik()"></div></div>
+  
+  <div class="dira" style="top: 120px; left: 900px;"><div class="syrak" onclick="klik()"></div></div>
+  
+  <div class="dira" style="top: 380px; left: 90px;"><div class="syrak" onclick="klik()"></div></div>
+  
+  <div class="dira" style="top: 300px; left: 580px;"><div class="syrak" onclick="klik()"></div></div>
+</div>
+<script>
+let score = 0;
+let rychlost = 1000;
+
+function nahodnySyrak() {
+  let syraci = document.querySelectorAll(".syrak");
+  
+  // schovej všechny
+  syraci.forEach(s => s.style.display = "none");
+
+  // vyber náhodného
+  let index = Math.floor(Math.random() * syraci.length);
+  syraci[index].style.display = "block";
+
+  // opakování
+  setTimeout(nahodnySyrak, rychlost);
+}
+
+function klik() {
+  score++;
+  document.getElementById("score").textContent = score;
+
+  // zrychlení hry
+  if (rychlost > 400) {
+    rychlost -= 50;
+  }
+
+  // otázky podle bodů
+  if (score === 5) {
+    otazka("Z čeho se vyrábí sýr?\nA: z mléka\nB: z vody", "a");
+  }
+
+  if (score === 10) {
+    otazka("Které zvíře dává mléko?\nA: kráva\nB: pes", "a");
+  }
+
+  if (score === 15) {
+    otazka("Co je jogurt?\nA: mléčný výrobek\nB: druh masa", "a");
+  }
+
+  if (score === 20) {
+    otazka("Co je máslo?\nA: z mléka\nB: z kamene", "a");
+  }
+}
+
+// funkce na otázky
+function otazka(text, spravna) {
+  let odpoved = prompt(text);
+
+  if (odpoved !== null && odpoved.toLowerCase() === spravna) {
+    alert("Správně! 🎉");
+  } else {
+    alert("Špatně 😢 Správně je: " + spravna.toUpperCase());
+  }
+}
+
+// spuštění hry
+nahodnySyrak();
+</script>
